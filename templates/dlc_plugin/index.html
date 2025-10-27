@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><title>DLC</title></head><body>
+<h1>Contrats DLC {{ wallet.name }}</h1>
+<form method="POST" action="{{ url_for('dlc_plugin.create_dlc') }}">
+<label>Contrepartie:</label><input name="counterparty" required><br>
+<label>Montant (sats):</label><input type="number" name="amount_sat" required><br>
+<label>Oracle:</label><input name="oracle_url" required><br>
+<button>Créer</button>
+</form>
+<h2>Contrats</h2><ul>
+{% for c in contracts %}
+<li>ID:{{ c[0] }} | {{ c[3] }}s | {{ c[6] }}
+<form method="POST" action="{{ url_for('dlc_plugin.settle_dlc', cid=c[0]) }}" style="display:inline;"><button>Settle</button></form></li>
+{% endfor %}</ul></body></html>
